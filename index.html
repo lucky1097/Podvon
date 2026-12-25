@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Pozvánka pre Lauru</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Laura, niečo ti prišlo">
+<meta property="og:description" content="Ťukni a otvor obálku">
+<meta property="og:image" content="https://lucky1097.github.io/Podvon/nahlad.png">
+<meta name="theme-color" content="#0d3b30">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--pine:#0d3b30;--card:#fff7e8;--ink:#3a1518;--red:#d32638;--deep:#8f1024;--gold:#f6c65b;--hand:Caveat,"Segoe Script",cursive}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:linear-gradient(#0a2f2a,#14574a 62%,#2a7a68);background-attachment:fixed;color:var(--ink);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-size:clamp(25px,7vw,31px);font-weight:800;line-height:1.12;text-wrap:balance}
+.hand{font:700 25px/1.1 var(--hand);color:var(--deep)}
+#snow,#deco{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;max-width:460px;margin:auto;padding:calc(58px + env(safe-area-inset-top,0px)) 18px calc(26px + env(safe-area-inset-bottom,0px));display:grid}
+.s{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;visibility:hidden;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .35s,transform .35s,visibility .35s}
+.s:not(.on) *{visibility:hidden!important}
+.s.on{visibility:visible;opacity:1;transform:none}
+.panel{width:100%;background:var(--card);border-radius:24px;padding:20px 18px;box-shadow:0 10px 0 #0a2f2a55}
+.man{width:min(58vw,250px,31vh);display:block}.man.sm{width:min(38vw,165px,21vh);margin-bottom:-6px}
+.man .breath{transform-origin:120px 280px;animation:br 3s ease-in-out infinite}.man .arm{animation:wv 2.4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.015,.985)}}@keyframes wv{50%{transform:rotate(5deg)}}
+.yes{background:var(--red);color:#fff;font-weight:800;font-size:22px;min-height:56px;padding:8px 34px;border-radius:40px;box-shadow:0 6px 0 var(--deep);transition:transform .25s}
+.yes:active{box-shadow:0 2px 0 var(--deep);translate:0 4px}
+#back{position:fixed;z-index:3;left:12px;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:#0a2f2acc;color:#fff;display:none;place-items:center}
+#back.on{display:grid}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<svg id="deco" preserveAspectRatio="none" aria-hidden="true"></svg>
+<button id="back" aria-label="Späť"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<main>
+
+<style>
+#env{position:relative;width:min(86vw,370px);aspect-ratio:1.5;background:none;padding:0;animation:fl 3.4s ease-in-out infinite;filter:none}
+@keyframes fl{50%{transform:translateY(-9px) rotate(-1.2deg)}}
+#env svg{width:100%;height:100%;overflow:visible;display:block}
+#flap{transform-origin:150px 12px;transition:transform .5s}#seal{transition:opacity .2s}
+#letter{transition:transform .6s .3s}
+.open #flap{transform:scaleY(-.8)}.open #seal{opacity:0}.open #letter{transform:translateY(-95px)}
+#s0 p{color:#fff;font:700 28px/1.1 var(--hand)}
+</style>
+<section class="s on" id="s0">
+  <button id="env" aria-label="Otvoriť obálku pre Lauru">
+    <svg viewBox="0 0 300 200">
+      <rect x="6" y="12" width="288" height="184" rx="14" fill="#d9b98a"/>
+      <g id="letter"><rect x="24" y="20" width="252" height="160" rx="8" fill="#fff"/><path transform="translate(150 100) scale(1.5)" d="M0 0L0.0 -22.0M-6.0 -17.0L0.0 -12.0L6.0 -17.0M0 0L19.1 -11.0M11.7 -13.7L10.4 -6.0L17.7 -3.3M0 0L19.1 11.0M17.7 3.3L10.4 6.0L11.7 13.7M0 0L0.0 22.0M6.0 17.0L0.0 12.0L-6.0 17.0M0 0L-19.1 11.0M-11.7 13.7L-10.4 6.0L-17.7 3.3M0 0L-19.1 -11.0M-17.7 -3.3L-10.4 -6.0L-11.7 -13.7" fill="none" stroke="#4aa3c7" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M6 28v154q0 14 14 14h260q14 0 14-14V28L150 128z" fill="#fff7e8"/>
+      <path d="M8 190L128 108M292 190L172 108" stroke="#e8d3b0" stroke-width="2.5"/>
+      <g id="flap"><path d="M10 14h280q6 5 0 12L162 126q-12 9-24 0L10 26q-6-7 0-12z" fill="#fdeccd"/><path d="M12 28L138 126q12 9 24 0L288 28" fill="none" stroke="#e3c896" stroke-width="2.5"/></g>
+      <g id="seal"><path d="M150 82c9-6 13 3 21 3s4 11 9 17-5 9-5 16-12 4-18 9-11-4-18-3-6-10-12-14 3-11 1-18 11-4 22-10z" fill="#d32638"/><path transform="translate(150 106) scale(.72)" d="M0 0L0.0 -22.0M-6.0 -17.0L0.0 -12.0L6.0 -17.0M0 0L19.1 -11.0M11.7 -13.7L10.4 -6.0L17.7 -3.3M0 0L19.1 11.0M17.7 3.3L10.4 6.0L11.7 13.7M0 0L0.0 22.0M6.0 17.0L0.0 12.0L-6.0 17.0M0 0L-19.1 11.0M-11.7 13.7L-10.4 6.0L-17.7 3.3M0 0L-19.1 -11.0M-17.7 -3.3L-10.4 -6.0L-11.7 -13.7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="24" y="150" font-size="15" fill="#8a6a4a">pre</text><text x="24" y="180" style="font:700 36px Caveat,cursive" fill="#8f1024" id="envName"></text>
+      <g transform="rotate(5 258 162)"><rect x="236" y="138" width="42" height="48" rx="3" fill="#fff" stroke="#d9b98a" stroke-dasharray="3 3"/><path d="M257 143l12 15h-6l9 12h-30l9-12h-6z" fill="#14574a"/><path d="M254 170h6v8h-6z" fill="#8a5a2b"/></g>
+    </svg>
+  </button>
+  <p>Ťukni a otvor</p>
+</section>
+
+<style>
+#ask{position:relative;min-height:158px;display:grid;place-content:center;gap:6px;overflow:hidden;user-select:none;-webkit-user-select:none}
+#scr{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
+#btns{display:flex;gap:14px;align-items:center;justify-content:center;min-height:84px;opacity:0;visibility:hidden;transition:opacity .4s}
+#btns.on{opacity:1;visibility:visible}
+#noSlot{position:relative;width:104px;height:56px;flex:none}
+#no{position:absolute;z-index:5;left:50%;top:4px;background:var(--card);font-weight:700;font-size:18px;min-height:48px;padding:6px 22px;border-radius:30px;box-shadow:0 5px 0 #c9b58f;white-space:nowrap;translate:-50% 0;transition:transform .3s cubic-bezier(.3,1.4,.6,1),background .3s}
+#no.ano{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--deep)}
+</style>
+<section class="s" id="s1">
+  <div class="man" id="manAsk"></div>
+  <div class="panel" id="ask">
+    <p class="hand" id="line">Ahoj <span class="n"></span>…</p>
+    <h1>Tak čo, ideme von?</h1>
+    <canvas id="scr" tabindex="0" role="button" aria-label="Zotri kartu a odkry správu"></canvas>
+  </div>
+  <div id="btns"><button class="yes" id="yes">Áno</button><div id="noSlot"><button id="no">Nie</button></div></div>
+</section>
+
+<section class="s" id="s2">
+  <div class="man" data-man="happy,cheeks"></div>
+  <div class="panel"><h2><span class="n"></span>, počkaj… ty si fakt povedala áno?</h2><p class="hand" style="margin-top:8px">Snehuliak sa od radosti skoro roztopil</p></div>
+  <button class="yes" data-go="3">Áno, áno, ÁNO!</button>
+</section>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.opts button{position:relative;background:var(--card);border-radius:22px;padding:12px 10px 14px;box-shadow:0 7px 0 #0a2f2a66;font-weight:700;font-size:18px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;transition:transform .2s,background .2s}
+.opts button:active{transform:translateY(4px)}
+.opts button svg{width:100%;height:clamp(78px,13vh,112px)}
+.opts small{display:block;font-weight:500;font-size:15px;color:#7a4a40}
+.opts .sel{background:#ffe1a6;transform:scale(1.04);outline:4px solid var(--red)}
+.rows{grid-template-columns:1fr}.rows button{flex-direction:row;text-align:left;padding:10px 18px;gap:16px;font-size:21px}.rows button svg{width:84px;height:68px;flex:none}
+.door b{font-size:clamp(58px,18vw,78px);line-height:.9;color:var(--red);font-weight:800}
+.door{padding-top:20px!important;border:3px dashed #e3c896}
+</style>
+<section class="s" id="s3"><div class="man sm" data-man="open,gift"></div><div class="panel"><h2>Kedy máš čas?</h2><p class="hand">Vyber si okienko</p></div><div class="opts" data-key="day"></div></section>
+<section class="s" id="s4"><div class="man sm" data-man="wink,gift"></div><div class="panel"><h2>A o koľkej?</h2><p class="hand">Prispôsobím sa ti</p></div><div class="opts rows" data-key="time"></div></section>
+<section class="s" id="s5"><div class="man sm" data-man="open,letter"></div><div class="panel"><h2>Na čo máš náladu?</h2><p class="hand">Vyber dobre, späť sa už nedá</p></div><div class="opts" data-key="mood"></div></section>
+<section class="s" id="s6"><div class="man sm" data-man="wink,cheeks"></div><div class="panel"><h2 id="actT"></h2><p class="hand">Vyber jednu vec</p></div><div class="opts" data-key="act"></div></section>
+
+<style>
+#s7{gap:12px}#s7 h2{color:#fff}
+#slot{width:100%;height:14px;border-radius:9px;background:#062019;box-shadow:inset 0 3px 5px #000;position:relative;z-index:1}
+#win{width:92%;overflow:hidden;margin-top:-20px;padding-bottom:8px}
+#tick{background:var(--card);padding:26px 20px 18px;border-radius:0 0 18px 18px;-webkit-mask:radial-gradient(circle 11px at 0 69%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 69%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 69%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 69%,#0000 98%,#000) right/51% 100% no-repeat}
+#s7.on #tick{animation:pr 2.2s steps(22) both}@keyframes pr{from{transform:translateY(-101%)}}
+#tick .t{font-size:30px;font-weight:800;line-height:1}
+#tick dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin:16px 0 14px;text-align:left}
+#tick dt{font-size:14px;color:#7a4a40}#tick dd{margin:0;font-weight:800;font-size:20px;line-height:1.15;color:var(--deep)}#tick .w{grid-column:1/-1}
+#bar{height:52px;margin-top:22px;background:var(--ink)}
+#msg{color:#fff;background:#0a2f2ad9;border-radius:20px;padding:5px 16px}
+#again{background:#0a2f2ad9;border-radius:24px;color:#d9efe6;text-decoration:underline;min-height:44px;padding:0 14px}
+</style>
+<section class="s" id="s7">
+  <h2><span class="n"></span>, <span id="head">je to oficiálne!</span></h2>
+  <div id="slot"></div>
+  <div id="win"><div id="tick">
+    <p class="t">Lístok pre dvoch</p><p class="hand">neprenosný, nevratný</p>
+    <dl><div><dt>Deň</dt><dd id="tD"></dd></div><div><dt>Čas</dt><dd id="tT"></dd></div><div class="w"><dt>Program</dt><dd id="tA"></dd></div></dl>
+    <div id="bar"></div>
+  </div></div>
+  <button class="yes" id="copy">Skopírovať odpoveď</button>
+  <p id="msg" role="status">Skopíruj a pošli mi ju v správe</p>
+  <button id="again">Začať odznova</button>
+</section>
+</main>
+
+<script>
+{
+// ---- toto sa dá ľahko zmeniť ----
+const NAME='Laura', NAME_4='Lauru';                       // „pre Lauru“
+const DAYS=[['utorok','29. december'],['streda','30. december']];
+const TIMES=[['Doobeda','am'],['Poobede','pm'],['Večer','eve']];
+const ACTS={
+  akčné:[['Korčuľovanie','skate'],['Wellness','spa']],
+  pokojné:[['Kino','movie'],['Prechádzka','walk'],['Dobré jedlo','food']]};
+// päť úskokov: čo sa napíše na tlačidlo a čo do karty
+const NOPE=[['Asi nie','Hm, asi ti ušiel prst'],['Asi môžeme','No vidíš, už sa lámeš'],['Asi','Asi čo?'],['Asi áno','Už len kúsok'],['Dobre, tak áno','Platí, ideme!']];
+
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random;
+all('.n').forEach(e=>e.textContent=NAME);$('envName').textContent=NAME_4;
+
+// ---- snehuliak ----
+const FLAKE='M0 0L0.0 -22.0M-6.0 -17.0L0.0 -12.0L6.0 -17.0M0 0L19.1 -11.0M11.7 -13.7L10.4 -6.0L17.7 -3.3M0 0L19.1 11.0M17.7 3.3L10.4 6.0L11.7 13.7M0 0L0.0 22.0M6.0 17.0L0.0 12.0L-6.0 17.0M0 0L-19.1 11.0M-11.7 13.7L-10.4 6.0L-17.7 3.3M0 0L-19.1 -11.0M-17.7 -3.3L-10.4 -6.0L-11.7 -13.7';
+let uid=0;
+const man=(face,hold)=>{const k='m'+uid++,K='#2a2430',sad=face==='sad',
+ eye=x=>`<ellipse cx="${x}" cy="104" rx="8.5" ry="10.5" fill="${K}"/><circle cx="${x+3}" cy="100" r="3.2" fill="#fff"/>`,
+ shut=x=>`<path d="M${x-10} 107q10-14 20 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+ F={open:eye(97)+eye(143),happy:shut(97)+shut(143),wink:eye(97)+shut(143),sad:eye(97)+eye(143)+`<path d="M84 90l17-7M156 90l-17-7" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M152 114q9 13 0 18-9-5 0-18z" fill="#6cc4f5"/>`}[face],
+ mouth=sad?`<path d="M106 147q14-12 28 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M99 134q21 7 42 0-2 23-21 23t-21-23z" fill="#8f1024"/><path d="M109 152q11-9 22 0-4 5-11 5t-11-5z" fill="#ff8d98"/>`,
+ mit=(x,y)=>`<circle cx="${x}" cy="${y}" r="14" fill="#d32638"/><ellipse cx="${x}" cy="${y-13}" rx="5.5" ry="8" fill="#d32638" transform="rotate(${x<120?30:-30} ${x} ${y})"/>`,
+ stick=d=>`<path d="${d}" fill="none" stroke="#7a4a26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+ L={letter:[`M70 194Q40 206 72 232`,`M170 194q30 12-2 38`],gift:[`M70 194Q36 208 72 238`,`M170 194q34 14-2 44`],cheeks:[`M68 200Q20 186 54 150`,`M172 200q48-14 14-50`]}[hold],
+ H={letter:`<g transform="rotate(-3 120 226)"><rect x="74" y="200" width="92" height="58" rx="6" fill="#fff" stroke="#d9c7a4" stroke-width="2"/><path d="M76 203l44 31 44-31" fill="none" stroke="#d9c7a4" stroke-width="3"/><path transform="translate(120 231) scale(.8)" d="${FLAKE}" fill="none" stroke="#4aa3c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>${mit(72,232)}${mit(168,232)}`,
+  gift:`<rect x="82" y="212" width="76" height="52" rx="6" fill="#2f9e6e"/><rect x="76" y="203" width="88" height="18" rx="5" fill="#3cba83"/><path d="M112 203h16v61h-16z" fill="#f6c65b"/><path d="M120 203c-28-24-34 2 0 0 28-24 34 2 0 0z" fill="none" stroke="#f6c65b" stroke-width="7"/>${mit(74,238)}${mit(166,238)}`,
+  cheeks:mit(56,146)+mit(184,146)}[hold];
+ return `<svg viewBox="0 0 240 300" role="img" aria-label="Snehuliak v santovskej čiapke"><defs><radialGradient id="${k}" cx=".38" cy=".28" r=".8"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f1f8fc"/><stop offset="1" stop-color="#b9d5e4"/></radialGradient></defs>
+ <ellipse cx="120" cy="287" rx="86" ry="9" fill="#0a2f2a" opacity=".35"/>${sad?'<path d="M28 284q-4-14 26-13 60-10 126 0 34-2 32 12-10 12-92 12T28 284z" fill="#a9dcf3"/><ellipse cx="66" cy="282" rx="16" ry="3" fill="#fff" opacity=".7"/>':''}
+ <g class="breath">${hold==='cheeks'?'':L.map(stick).join('')}
+ <circle cx="120" cy="222" r="65" fill="url(#${k})"/>${hold==='cheeks'?[212,236,258].map(y=>`<circle cx="120" cy="${y}" r="6.5" fill="${K}"/><circle cx="118" cy="${y-2}" r="2" fill="#fff" opacity=".6"/>`).join(''):''}
+ <circle cx="120" cy="116" r="59" fill="url(#${k})"/>
+ <ellipse cx="80" cy="128" rx="12" ry="8" fill="#ff9c9c" opacity=".6"/><ellipse cx="160" cy="128" rx="12" ry="8" fill="#ff9c9c" opacity=".6"/>
+ ${F}${mouth}<path d="M114 112q8-5 13 2l27 14q2 3-2 3l-32-3q-12-4-6-16z" fill="#f58a2c"/><path d="M127 118l-5 5M137 123l-4 5" stroke="#c9621a" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M150 178l24 46-15 5-7-7-8 9-14-46z" fill="#26845b"/><path d="M148 196l14-6M154 210l14-6" stroke="#fff1da" stroke-width="6"/>
+ <path d="M66 160q54 30 108 0l5 19q-59 34-118 0z" fill="#2f9e6e"/><path d="M84 169l-3 19M103 175l-1 20M124 176l1 20M144 173l3 19" stroke="#fff1da" stroke-width="7"/>
+ <g transform="rotate(-7 120 60)"><path d="M64 66Q78 6 132 2q52 4 74 50-24-14-36-10 8 10 8 24z" fill="#d32638"/><path d="M170 42q-20-24-44-26" stroke="#8f1024" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="50" y="55" width="140" height="26" rx="13" fill="#fff" stroke="#d3e4ec" stroke-width="2"/><circle cx="207" cy="56" r="15" fill="#fff"/><path d="M66 73q8 5 16 0M106 74q8 5 16 0M148 73q8 5 16 0" stroke="#cfdfe6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+ ${hold==='cheeks'?L.map((d,i)=>`<g class="arm" style="transform-origin:${i?172:68}px 200px;animation-direction:${i?'reverse':'normal'}">${stick(d)}${mit(i?184:56,146)}</g>`).join(''):H}</g></svg>`};
+all('[data-man]').forEach(e=>e.innerHTML=man(...e.dataset.man.split(',')));
+const askMan=f=>$('manAsk').innerHTML=man(f,'letter');askMan('open');
+
+// ---- obrázky možností ----
+const fc=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-9" r="3.2" fill="#3a1518"/><circle cx="9" r="3.2" fill="#3a1518"/><path d="M-5 5q5 6 10 0" fill="none" stroke="#3a1518" stroke-width="2.6" stroke-linecap="round"/><circle cx="-16" cy="5" r="3.6" fill="#ff8d8d" opacity=".7"/><circle cx="16" cy="5" r="3.6" fill="#ff8d8d" opacity=".7"/></g>`;
+const ICON={
+ skate:`<path d="M34 12h34v36q26 4 30 14 3 8-3 12H34z" fill="#fff" stroke="#c9d6de" stroke-width="3"/><path d="M34 12h34v12H34z" fill="#d32638"/><path d="M58 32h12M58 40h13M60 48h14" stroke="#d32638" stroke-width="4" stroke-linecap="round"/><path d="M42 74v10M86 74v10" stroke="#6d8794" stroke-width="6"/><path d="M28 86h70q9 0 9-9" fill="none" stroke="#6d8794" stroke-width="6" stroke-linecap="round"/>${fc(50,60,.85)}`,
+ spa:`<path d="M42 30q-8-9 0-18M62 26q-8-9 0-18M82 30q-8-9 0-18" fill="none" stroke="#a9d3dc" stroke-width="6" stroke-linecap="round"/><path d="M16 44h92l-7 38q-2 10-12 10H35q-10 0-12-10z" fill="#b87333"/><path d="M40 46l5 46M62 46v46M84 46l-5 46" stroke="#8a5220" stroke-width="3"/><ellipse cx="62" cy="44" rx="47" ry="11" fill="#7fd0e0"/><circle cx="40" cy="41" r="7" fill="#fff"/><circle cx="51" cy="37" r="8" fill="#fff"/><circle cx="84" cy="42" r="6" fill="#fff"/><path d="M17 58h91" stroke="#f6c65b" stroke-width="5"/>${fc(62,72)}`,
+ movie:`<circle cx="38" cy="28" r="13" fill="#ffe08a"/><circle cx="58" cy="19" r="14" fill="#fff0b8"/><circle cx="80" cy="25" r="14" fill="#ffe08a"/><circle cx="50" cy="33" r="12" fill="#fff0b8"/><circle cx="72" cy="34" r="12" fill="#ffd66b"/><path d="M26 38h70l-8 54H34z" fill="#fff"/><path d="M26 38h14l5 54H34zM54 38h14l-2 54H56zM82 38h14l-8 54H77z" fill="#d32638"/><rect x="38" y="54" width="46" height="24" rx="12" fill="#fff"/>${fc(61,64)}`,
+ walk:`<path d="M62 6l24 28H76l19 23H82l20 24H22l20-24H29l19-23H38z" fill="#1f7a5c"/><path d="M62 6l11 13q-11 7-22 0zM38 34q24 14 48 0l8 10q-32 12-64 0zM29 57q33 16 66 0l8 11q-41 13-82 0z" fill="#fff"/><path d="M54 81h16v13H54z" fill="#8a5a2b"/><path d="M8 94h108" stroke="#cfe3e8" stroke-width="7" stroke-linecap="round"/>${fc(62,51,.9)}`,
+ food:`<path d="M44 26q-7-8 0-16M62 22q-7-8 0-16M80 26q-7-8 0-16" fill="none" stroke="#e3c896" stroke-width="5" stroke-linecap="round"/><path d="M12 48h100q0 42-50 44-50-2-50-44z" fill="#d32638"/><path d="M46 92h32v5H46z" fill="#8f1024"/><ellipse cx="62" cy="47" rx="50" ry="13" fill="#ffd98a"/><path d="M28 47q8-9 17 0t17 0 17 0 17 0" fill="none" stroke="#e9a93f" stroke-width="4"/><circle cx="82" cy="42" r="9" fill="#fff"/><circle cx="82" cy="42" r="4" fill="#ffab2e"/><path d="M40 42l24-32M48 45l26-30" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>${fc(62,72)}`,
+ akčné:`<path d="M14 82h84q13 0 13-13" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 64v18M82 64v18" stroke="#8a5a2b" stroke-width="7"/><rect x="18" y="52" width="82" height="14" rx="7" fill="#d32638"/><path d="M100 58q14-6 10-26" fill="none" stroke="#f6c65b" stroke-width="4"/><g transform="translate(58 32)"><circle cy="6" r="21" fill="#fff" stroke="#b9d5e4" stroke-width="2.5"/><path d="M-18-8Q-10-32 6-30q16 2 20 14-8-2-9 8z" fill="#d32638"/><rect x="-21" y="-12" width="42" height="9" rx="4.5" fill="#fff" stroke="#b9d5e4" stroke-width="1.5"/><circle cx="26" cy="-14" r="5" fill="#fff"/>${fc(0,8,.95)}<path d="M-1 8l13 4-13 2z" fill="#f58a2c"/></g><path d="M2 34h18M0 46h12M6 22h16" stroke="#8fc3cf" stroke-width="5" stroke-linecap="round"/>`,
+ pokojné:`<path d="M44 28q-8-9 0-18M64 28q-8-9 0-18" fill="none" stroke="#e3c896" stroke-width="6" stroke-linecap="round"/><path d="M88 48h10q14 0 14 14t-14 14H86" fill="none" stroke="#2f9e6e" stroke-width="9"/><path d="M20 38h70v40q0 15-15 15H35q-15 0-15-15z" fill="#2f9e6e"/><ellipse cx="55" cy="38" rx="35" ry="9" fill="#5b2c1a"/><circle cx="46" cy="36" r="7" fill="#fff"/><circle cx="59" cy="38" r="6" fill="#ffd9de"/>${fc(55,66,1.1)}`,
+ am:`<path d="M62 30V16M34 42L24 32M90 42l10-10M22 68H10M102 68h12" stroke="#f6a93b" stroke-width="7" stroke-linecap="round"/><path d="M30 78a32 32 0 0164 0z" fill="#ffc94d"/><path d="M8 80h108" stroke="#7db8a6" stroke-width="7" stroke-linecap="round"/>${fc(62,64)}`,
+ pm:`<path d="M62 14V4M62 96V86M21 50H11M113 50h-10M33 21l-7-7M98 86l-7-7M91 21l7-7M26 86l7-7" stroke="#f6a93b" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="50" r="29" fill="#ffc94d"/>${fc(62,48,1.1)}`,
+ eve:`<rect x="12" y="4" width="100" height="92" rx="46" fill="#1d3a66"/><path d="M76 22a32 32 0 100 56 26 26 0 010-56z" fill="#ffe08a"/>${fc(50,52,.8)}<path d="M88 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM92 62l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>`};
+const ic=k=>`<svg viewBox="0 0 124 100" aria-hidden="true">${ICON[k]}</svg>`;
+
+// ---- kroky ----
+let st={s:0,no:0};
+// Po dokončení si mobil zapamätá lístok a ďalšie otvorenie odkazu ukáže rovno jeho.
+// Odkaz s #skuska na konci nič neukladá a dá sa hrať stále dookola.
+const TEST=location.hash==='#skuska',KEY='pozvanka-listok';
+const saved=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({day:st.day,time:st.time,mood:st.mood,act:st.act}))}catch{}};
+const box=k=>document.querySelector(`[data-key=${k}]`);
+const fill=(k,list)=>{box(k).innerHTML=list.map(([v,h],i)=>`<button id="${k}${i}" data-v="${v}"${k==='day'?' class="door"':''}>${h}</button>`).join('')};
+fill('day',DAYS.map(([d,x])=>[`${d} ${x}`,`<b>${parseInt(x)}</b><span>${d[0].toUpperCase()+d.slice(1)}<small>${x.replace(/^\d+\.\s*/,'')}</small></span>`]));
+fill('time',TIMES.map(([t,i])=>[t.toLowerCase(),ic(i)+`<span>${t}</span>`]));
+fill('mood',[['akčné',ic('akčné')+'<span>Niečo akčné</span>'],['pokojné',ic('pokojné')+'<span>Niečo pokojné</span>']]);
+const acts=()=>{if(!st.mood)return;$('actT').textContent=st.mood==='akčné'?'Super, ideme na to!':'Pohodička, to beriem';fill('act',ACTS[st.mood].map(([a,i])=>[a,ic(i)+`<span>${a}</span>`]));
+  const b=box('act');if(b.children.length%2)b.lastElementChild.style.gridColumn='1/-1'};
+const go=n=>{st.s=n;if(n===6){if(!TEST)save();acts()}all('.s').forEach(e=>e.classList.toggle('on',e.id==='s'+n));$('back').classList.toggle('on',n>3&&n<6);
+  all('.sel').forEach(e=>e.classList.remove('sel'));scrollTo(0,0);if(n===1)requestAnimationFrame(cover);if(n===7)ticket()};
+let busy=0;
+const next=(f,ms)=>{if(busy)return;busy=1;setTimeout(()=>{busy=0;f()},ms)};
+all('.opts').forEach(o=>o.onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;b.classList.add('sel');st[o.dataset.key]=b.dataset.v;pop(b);next(()=>go(st.s+1),520)});
+all('[data-go]').forEach(b=>b.onclick=()=>{pop(b);next(()=>go(+b.dataset.go),350)});
+$('back').onclick=()=>{if(!busy)go(st.s-1)};
+$('env').onclick=()=>{if(busy)return;$('env').classList.add('open');next(()=>{go(1);$('env').classList.remove('open')},1000)};
+
+// ---- stieranie ----
+const sc=$('scr'),sx=sc.getContext('2d',{willReadFrequently:true});let clean=false,lastP=null,moves=0;
+const cover=()=>{if(clean)return;const r=sc.getBoundingClientRect(),w=sc.offsetWidth,h=sc.offsetHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;sc.width=w*d;sc.height=h*d;sx.setTransform(d,0,0,d,0,0);
+  sx.globalCompositeOperation='source-over';sx.fillStyle='#d32638';sx.fillRect(0,0,w,h);sx.fillStyle='#bb1b2e';for(let x=-h;x<w+h;x+=44){sx.beginPath();sx.moveTo(x,0);sx.lineTo(x+20,0);sx.lineTo(x+20-h*.6,h);sx.lineTo(x-h*.6,h);sx.fill()}
+  sx.strokeStyle='#ffffff66';sx.lineWidth=2;sx.lineCap='round';for(let i=0;i<16;i++){const x=(i*97+30)%w,y=(i*61+18)%h,s=5+i%3*3;for(let a=0;a<3;a++){const c=Math.cos(a*1.047)*s,q=Math.sin(a*1.047)*s;sx.beginPath();sx.moveTo(x-c,y-q);sx.lineTo(x+c,y+q);sx.stroke()}}
+  sx.textAlign='center';sx.textBaseline='middle';sx.fillStyle='#fff';sx.font='700 42px Caveat,cursive';sx.fillText('Zotri ma',w/2,h/2)};
+const bits=[];
+const rub=(x,y)=>{sx.globalCompositeOperation='destination-out';sx.lineCap=sx.lineJoin='round';const a=lastP||[x,y];sx.strokeStyle=sx.fillStyle='#000';sx.lineWidth=36;sx.beginPath();sx.moveTo(...a);sx.lineTo(x+.1,y);sx.stroke();
+  for(let i=0;i<10;i++){sx.beginPath();const n=R()*6.3,q=17+R()*9;sx.arc(x+Math.cos(n)*q,y+Math.sin(n)*q,1+R()*3.5,0,7);sx.fill()}lastP=[x,y];
+  const r=sc.getBoundingClientRect();if(R()<.6)bits.push({x:r.left+x,y:r.top+y,vx:(R()-.5)*2.4,vy:-1-R()*2,c:R()<.3?'#fff':'#e8404f',s:2+R()*4,l:1});
+  if(++moves%8===0){const d=sx.getImageData(0,0,sc.width,sc.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=164){n++;if(d[i]<90)c++}if(c/n>.5)reveal()}};
+const reveal=()=>{if(clean)return;clean=true;st.clean=1;sc.style.opacity=0;sc.style.pointerEvents='none';sc.tabIndex=-1;$('btns').classList.add('on');askMan('happy');pop($('ask'));setTimeout(()=>{if(!st.no)askMan('open')},1300)};
+let down=false;const pt=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*sc.offsetWidth/r.width,(e.clientY-r.top)*sc.offsetHeight/r.height]};
+sc.onpointerdown=e=>{down=true;lastP=null;sc.setPointerCapture(e.pointerId);rub(...pt(e))};
+sc.onpointermove=e=>{if(down)for(const q of(e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]))rub(...pt(q))};
+sc.onpointerup=sc.onpointercancel=()=>{down=false;lastP=null};
+sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+
+// ---- „Nie“ uteká päťkrát, potom sa z neho stane druhé „Áno“ ----
+// Reaguje až na dokončené ťuknutie a „Áno“ sa medzitým nehýbe, aby mobil neťukol omylom na niečo iné.
+let lock=0;
+const SPOTS=[[0,.12],[1,.42],[0,.72],[1,.05],[.5,1]];
+const sayYes=b=>{if(Date.now()<lock||busy)return;pop(b,40);askMan('happy');next(()=>go(2),420)};
+const place=()=>{const b=$('no');if(!st.no){b.style.transform='';return}
+  const [fx,fy]=SPOTS[st.no-1],slot=$('noSlot').getBoundingClientRect(),sec=$('s1').getBoundingClientRect(),m=$('manAsk').getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
+  const x=sec.left+4+fx*(sec.width-8-w),y=m.top+fy*(m.height-h);
+  b.style.transform=`translate(${x-(slot.left+slot.width/2-w/2)}px,${y-slot.top-4}px)`};
+$('no').onclick=()=>{const b=$('no');if(Date.now()<lock||busy)return;if(st.no>=NOPE.length)return sayYes(b);
+  lock=Date.now()+450;const[t,l]=NOPE[st.no++];b.textContent=t;$('line').textContent=l;b.classList.toggle('ano',st.no===NOPE.length);
+  askMan(st.no===NOPE.length?'happy':'sad');$('yes').style.transform=`scale(${1+st.no*.06})`;place()};
+$('yes').onclick=()=>sayYes($('yes'));
+addEventListener('resize',()=>{if(st.s===1&&!clean)cover();place()});
+
+// ---- lístok ----
+const ticket=()=>{if(!TEST)save();$('again').style.display=TEST?'':'none';const c=s=>s?s[0].toUpperCase()+s.slice(1):'';$('tD').textContent=c(st.day);$('tT').textContent=c(st.time);$('tA').textContent=st.act||'';if(!still)setTimeout(()=>st.s===7&&pop($('tick'),70),2300)};
+$('bar').style.background=(()=>{let x=0,g=[];while(x<100){const a=.5+R()*1.7,b=.5+R()*1.3;g.push(`var(--ink) ${x}% ${x+a}%`,`#0000 ${x+a}% ${x+a+b}%`);x+=a+b}return`linear-gradient(90deg,${g})`})();
+const answer=()=>`Áno, idem von! 🎄\n${st.day}, ${st.time}\n${st.act}`;
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(answer())}catch{const t=document.createElement('textarea');t.value=answer();t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=0}t.remove()}
+  $('msg').textContent=ok?'Skopírované. Teraz mi to vlož do správy.':'Nešlo to skopírovať, pošli mi screenshot lístka.';pop($('copy'))};
+$('again').onclick=()=>{st={s:0,no:0};clean=false;sc.style.opacity='';sc.style.pointerEvents='';sc.tabIndex=0;$('btns').classList.remove('on');$('no').textContent='Nie';$('no').classList.remove('ano');$('no').style.transform='';$('line').textContent=`Ahoj ${NAME}…`;$('yes').style.transform='';$('msg').textContent='Skopíruj a pošli mi ju v správe';askMan('open');go(0)};
+
+// ---- sneh, svetielka, závej ----
+const sn=$('snow'),g=sn.getContext('2d');let W,H,fl=[];
+const size=()=>{W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);sn.width=W*d;sn.height=H*d;g.setTransform(d,0,0,d,0,0);
+  if(!fl.length)fl=Array.from({length:70},()=>({x:R(),y:R(),r:1+R()*R()*4,v:.25+R()*.5,p:R()*6}));
+  const n=Math.max(6,Math.round(W/58)),col=['#ff5a5f','#ffd35c','#6fd3ff','#7be08f'];let s='',px=0,py=10;
+  for(let i=0;i<=n;i++){const x=i*W/n,m=x+W/n/2;if(i<n)s+=`<path d="M${x} 8Q${m} 34 ${x+W/n} 8" fill="none" stroke="#062019" stroke-width="2.5"/><g transform="translate(${m} 24)"><rect x="-3.5" y="-3" width="7" height="6" fill="#062019"/><ellipse class="b" cy="10" rx="6" ry="8.5" fill="${col[i%4]}" style="animation-delay:${i%4*.4}s"/></g>`}
+  s+=`<path d="M0 ${H-46}Q${W*.28} ${H-92} ${W*.56} ${H-48}T${W} ${H-66}V${H}H0z" fill="#cfe6e4"/><path d="M0 ${H-20}Q${W*.3} ${H-52} ${W*.62} ${H-24}T${W} ${H-30}V${H}H0z" fill="#fff"/>`;
+  const tr=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5-8h10V8H-5z" fill="#5b3a1c"/><path d="M0-96l24 34H13l24 30H22l24 28H-46l24-28h-15l24-30h-11z" fill="#0c4437"/><path d="M0-96l10 14q-10 6-20 0zM-24-62q24 12 48 0l-7-9q-17 7-34 0zM-37-32q37 15 74 0l-8-10q-29 9-58 0z" fill="#e6f4f2"/></g>`;
+  $('deco').setAttribute('viewBox',`0 0 ${W} ${H}`);$('deco').innerHTML='<style>.b{animation:bl 1.6s infinite alternate}@keyframes bl{to{opacity:.45}}</style>'+tr(W*.07,H-52,1.15)+tr(W*.93,H-60,1.4)+tr(W*.8,H-52,.8)+s};
+const pop=(e,n=22)=>{if(still)return;const r=e.getBoundingClientRect();for(let i=0;i<n;i++)bits.push({x:r.left+R()*r.width,y:r.top+R()*r.height*.6,vx:(R()-.5)*8,vy:-3-R()*6,c:['#d32638','#f6c65b','#fff','#2f9e6e'][i%4],s:4+R()*6,l:1.6,h:i%3===0})};
+const tick=()=>{g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of fl){if(!still){f.y+=f.v*f.r/H*1.1;f.p+=.015}if(f.y>1.02){f.y=-.02;f.x=R()}g.globalAlpha=.45+f.r*.1;g.beginPath();g.arc(f.x*W+Math.sin(f.p)*10,f.y*H,f.r,0,7);g.fill()}g.globalAlpha=1;
+  bg.clearRect(0,0,W,H);for(let i=bits.length;i--;){const b=bits[i];b.vy+=.22;b.vx*=.98;b.x+=b.vx;b.y+=b.vy;b.l-=.02;if(b.l<=0){bits.splice(i,1);continue}bg.globalAlpha=Math.min(1,b.l);bg.fillStyle=b.c;if(b.h){bg.save();bg.translate(b.x,b.y);bg.scale(b.s/16,b.s/16);bg.strokeStyle='#fff';bg.lineWidth=4;bg.lineCap='round';bg.stroke(HP);bg.restore()}else bg.fillRect(b.x,b.y,b.s,b.s*.7)}
+  if(!still||bits.length)requestAnimationFrame(tick);else setTimeout(tick,300)};
+const HP=new Path2D(FLAKE);
+const bc=document.createElement('canvas');bc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6';document.body.append(bc);const bg=bc.getContext('2d');
+const size2=()=>{const d=Math.min(2,devicePixelRatio||1);bc.width=W*d;bc.height=H*d;bg.setTransform(d,0,0,d,0,0)};
+size();size2();addEventListener('resize',()=>{size();size2()});tick();
+document.fonts?.load('700 42px Caveat').then(()=>{if(st.s===1&&!clean&&!moves)cover()}).catch(()=>{});
+
+const old=!TEST&&saved();
+if(old?.act){st={...st,...old};$('head').textContent='už sme dohodnutí!';go(7)}
+else if(old?.mood){st={...st,...old};go(6)}
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>
